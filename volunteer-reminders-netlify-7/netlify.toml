@@ -1,0 +1,25 @@
+# Optional: set security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+[functions]
+  directory = "netlify/functions"
+
+
+[context.production.environment]
+  TWILIO_ACCOUNT_SID = "ACad84a8e2395b10625f81b1a4f334adbe"
+  TWILIO_AUTH_TOKEN = "c10f861f8f61e6cb6e1d18a79cb06efd"
+  TWILIO_MESSAGING_SERVICE_SID = "MGb16321b1af953866a1104c6634d94285"
+
+[context.deploy-preview.environment]
+  TWILIO_ACCOUNT_SID = "ACad84a8e2395b10625f81b1a4f334adbe"
+  TWILIO_AUTH_TOKEN = "c10f861f8f61e6cb6e1d18a79cb06efd"
+  TWILIO_MESSAGING_SERVICE_SID = "MGb16321b1af953866a1104c6634d94285"
+
+[context.branch-deploy.environment]
+  TWILIO_ACCOUNT_SID = "ACad84a8e2395b10625f81b1a4f334adbe"
+  TWILIO_AUTH_TOKEN = "c10f861f8f61e6cb6e1d18a79cb06efd"
+  TWILIO_MESSAGING_SERVICE_SID = "MGb16321b1af953866a1104c6634d94285"
